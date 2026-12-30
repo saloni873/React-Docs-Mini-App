@@ -1,16 +1,76 @@
-# React + Vite
+# React Docs Mini App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive, draggable document and note card application built with **React**, **Tailwind CSS**, and **Motion (Framer Motion)**. Users can drag floating note cards within a constrained workspace, inspect file metadata, and view task statuses.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Physics-Based Dragging:** Smooth drag-and-drop interactions constrained to the parent viewport with scale and elastic feedback (`motion/react`).
+- **Status & Metadata Display:** Displays note descriptions, file sizes, and dynamic close or pending status icons (`react-icons`).
+- **Conditional Tag Banners:** Renders color-coded (`blue` / `green`) bottom action or status bars when active.
+- **Responsive Dark UI:** Styled with Tailwind CSS utility classes for a sleek, modern card aesthetic.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React (Vite)
+- **Styling:** Tailwind CSS
+- **Animations:** Motion (`motion/react`)
+- **Icons:** React Icons (`react-icons`)
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```text
+React-Docs-Mini-App/
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── Background.jsx
+│   │   ├── Card.jsx
+│   │   └── Foreground.jsx
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── .gitignore
+├── index.html
+├── package.json
+└── README.md
+```
+### Getting Started
+## Prerequisites
+```
+Node.js (v18 or higher)
+npm
+```
+
+### Installation
+
+## Clone the repository
+
+```
+git clone [https://github.com/saloni873/React-Docs-Mini-App.git](https://github.com/saloni873/React-Docs-Mini-App.git)
+cd React-Docs-Mini-App
+```
+### Install dependencies
+```
+npm install
+```
+## Start the development server
+```
+npm run dev
+```
+### Component Data Schema
+Each Card component expects a data object and a parent container reference for drag boundaries:
+```
+JavaScript
+const sampleData = {
+  desc: "Project architecture notes and API endpoint specifications.",
+  filesize: "0.9mb",
+  close: false,
+  tag: {
+    isOpen: true,
+    tagTitle: "Download Now",
+    tagColor: "green", // "blue" | "green"
+  },
+};
+```
+Author
+Saloni Gautam — @saloni873
